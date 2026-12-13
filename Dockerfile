@@ -1,2 +1,2 @@
 FROM alpine:latest
-CMD ["echo", "Ez most egy hibás verzió"]
+CMD ["echo", "Szia! A Docker kontener es a DevOps pipeline sikeresen lefutott"]
