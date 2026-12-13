@@ -1,0 +1,22 @@
+name: Automata Docker Teszt
+
+# Mikor induljon el? Minden kód feltöltésnél (push)
+on: [push]
+
+jobs:
+  build-and-test:
+    # Milyen gépen fusson? Egy ingyenes felhős Ubuntu szerveren
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Letölti a kódodat a virtuális gépre
+      - name: Kod letoltese
+        uses: actions/checkout@v4
+
+      # 2. Megépíti a Docker konténert a Dockerfile-ból
+      - name: Docker image epitese
+        run: docker build -t sajat-teszt-app .
+
+      # 3. Elindítja a konténert és ellenőrzi a kimenetet
+      - name: Kontener futtatasa
+        run: docker run --rm sajat-teszt-app
