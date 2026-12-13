@@ -1,4 +1,4 @@
-name: Automata Docker Teszt
+name: Python Docker CI Pipeline
 
 on: [push]
 
@@ -11,17 +11,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Docker image epitese
-        run: docker build -t sajat-teszt-app .
+        run: docker build -t python-devops-app .
 
-      - name: Kontener kimenetenek ellenorzese (Quality Gate)
-        run: |
-          KIMENET=$(docker run --rm sajat-teszt-app)
-          echo "A kontener ezt irta ki: $KIMENET"
-          
-          if [[ "$KIMENET" == *"sikeresen lefutott"* ]]; then
-            echo "TESZT SIKERES: A vart szoveg szerepel a kimenetben."
-            exit 0
-          else
-            echo "TESZT ELBUKOTT: Hianyzik a vart szoveg!"
-            exit 1
-          fi
+      - name: Unit tesztek futtatasa kontenerben
+        run: docker run --rm python-devops-app python -m unittest discover -v
+
+      - name: Alkalmazas inditasi teszt
+        run: docker run --rm python-devops-app
